@@ -4,11 +4,15 @@
 \alias{bulk_postcode_lookup}
 \title{Bulk postcode lookup}
 \usage{
-bulk_postcode_lookup(postcodes)
+bulk_postcode_lookup(..., postcodes = NULL)
 }
 \arguments{
-\item{postcodes}{Accepts a list of postcodes. Accepts up to 100 postcodes.
-For only one postcode use \code{\link{postcode_lookup}}.}
+\item{...}{Postcodes provided as character strings/vectors, or a single
+argument of the form \code{list(postcodes = c(...))} for backward compatibility.
+Up to 100 postcodes are accepted per request.}
+
+\item{postcodes}{Optional character vector of postcodes. When provided,
+overrides inputs passed via \code{...}.}
 }
 \value{
 A list of length one.
@@ -18,14 +22,16 @@ Returns a list of matching postcodes and respective available data.
 }
 \examples{
 \donttest{
-pc_list <- list(
-postcodes = c("PR3 0SG", "M45 6GN", "EX165BL")) # spaces are ignored
+# New usage: vectors or multiple arguments
+bulk_postcode_lookup(c("PR3 0SG", "M45 6GN", "EX165BL"))
+bulk_postcode_lookup("PR3 0SG", "M45 6GN", "EX165BL")
+
+# Old usage still supported
+pc_list <- list(postcodes = c("PR3 0SG", "M45 6GN", "EX165BL"))
 bulk_postcode_lookup(pc_list)
-# The function needs a list of length one. This won't work:
-bulk_postcode_lookup(list("PR3 0SG", "M45 6GN", "EX165BL"))
 }
 
 }
 \seealso{
-\code{\link{postcode_lookup}} for documentation.
+\code{\link{postcode_lookup}} for single postcode lookups.
 }
