@@ -6,8 +6,10 @@
 #' @importFrom utils URLencode
 #'
 #' @param ... Postcodes provided as character strings/vectors, or a single
-#'   argument of the form `list(postcodes = c(...))` for backward compatibility.
+#'   argument of the form \code{list(postcodes = c(...))} for backward compatibility.
 #'   Up to 100 postcodes are accepted per request.
+#' @param postcodes Optional character vector of postcodes. When provided,
+#'   overrides inputs passed via \code{...}.
 #'
 #' @return A list of length one.
 #' @seealso \code{\link{postcode_lookup}} for single postcode lookups.
